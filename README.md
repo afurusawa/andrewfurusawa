@@ -18,6 +18,16 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Write a blog entry
+
+1. Run `pnpm dev`.
+2. Open [http://localhost:3000/keystatic](http://localhost:3000/keystatic) and choose **Posts**.
+3. Create an entry and fill in the title, date, summary, and body. Keep **Draft** checked while you work.
+4. When it is ready, uncheck **Draft**, save it, and review the entry from `/blog`.
+5. Commit and push the Markdown file that Keystatic writes under `content/blog/`.
+
+Draft entries stay out of the public blog, sitemap, and RSS feed.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
