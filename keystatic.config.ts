@@ -1,4 +1,5 @@
 import { collection, config, fields } from "@keystatic/core";
+import { AUTO_BATTLER_SERIES } from "./app/config/blogSeries";
 
 /**
  * Local-only authoring UI. Entries are Markdown files under content/blog/.
@@ -36,6 +37,14 @@ export default config({
           description: "Teaser on both presentations, and the meta description.",
           multiline: true,
           validation: { isRequired: true, length: { min: 1 } },
+        }),
+        series: fields.select({
+          label: "Series",
+          options: [
+            { label: "None", value: "" },
+            { label: AUTO_BATTLER_SERIES.title, value: AUTO_BATTLER_SERIES.marker },
+          ],
+          defaultValue: "",
         }),
         draft: fields.checkbox({
           label: "Draft",

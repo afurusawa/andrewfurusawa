@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
 import { frontmatterString, renderMarkdownHtml } from "./markdown";
+import { AUTO_BATTLER_SERIES } from "../config/blogSeries";
 
 /** Where blog entries live. The filename is the slug. */
 export const BLOG_DIRECTORY = join(process.cwd(), "content", "blog");
@@ -20,6 +21,7 @@ export type BlogEntry = {
   title: string;
   date: string;
   summary: string;
+  series?: string;
   draft: boolean;
   /** Markdown body with the frontmatter stripped. */
   body: string;
@@ -72,6 +74,7 @@ export function parseBlogEntry(slug: string, source: string): BlogEntry {
     title,
     date,
     summary,
+    series: frontmatterString(data.series),
     draft: frontmatterDraft(data.draft),
     body: content,
   };
@@ -117,6 +120,12 @@ export function getPublishedBlogEntries(): readonly BlogEntry[] {
 /** Newest published entries for the two hub teasers. */
 export function getBlogTeasers(): readonly BlogEntry[] {
   return getPublishedBlogEntries().slice(0, BLOG_TEASER_LIMIT);
+}
+
+export function getPublishedAutoBattlerEntries(): readonly BlogEntry[] {
+  return getPublishedBlogEntries().filter(
+    (entry) => entry.series === AUTO_BATTLER_SERIES.marker,
+  );
 }
 
 /** Slugs a public blog route may be generated for. */

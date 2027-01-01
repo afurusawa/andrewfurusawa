@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getPublishedBlogEntries } from "./lib/blogCatalogue";
+import { withBlogFixture } from "./lib/blogTestFixture";
 import sitemap from "./sitemap";
 
 describe("sitemap", () => {
@@ -15,7 +16,10 @@ describe("sitemap", () => {
     const published = getPublishedBlogEntries();
 
     if (published.length === 0) {
-      expect(urls).toEqual(["https://andrewfurusawa.dev"]);
+      expect(urls).toEqual([
+        "https://andrewfurusawa.dev",
+        "https://andrewfurusawa.dev/making-an-auto-battler",
+      ]);
       return;
     }
 
@@ -23,5 +27,19 @@ describe("sitemap", () => {
     for (const entry of published) {
       expect(urls).toContain(`https://andrewfurusawa.dev/blog/${entry.slug}`);
     }
+  });
+
+  it("lists the timeline and published checkpoints at their canonical URLs", async () => {
+    await withBlogFixture(async () => {
+      const { default: fixtureSitemap } = await import("./sitemap");
+      expect(fixtureSitemap().map((entry) => entry.url)).toEqual([
+        "https://andrewfurusawa.dev",
+        "https://andrewfurusawa.dev/making-an-auto-battler",
+        "https://andrewfurusawa.dev/blog",
+        "https://andrewfurusawa.dev/blog/other-writing",
+        "https://andrewfurusawa.dev/blog/second-checkpoint",
+        "https://andrewfurusawa.dev/blog/first-checkpoint",
+      ]);
+    });
   });
 });
