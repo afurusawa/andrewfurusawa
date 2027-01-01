@@ -14,6 +14,7 @@ This file is orientation: how the system is shaped and why. For *where a file li
 |-------|----------|---------|
 | `/` | `app/(portfolio)/` + `app/components/` | Yes — indexed, in the sitemap |
 | `/blog`, `/blog/[slug]` | `app/(portfolio)/blog/` | Yes — indexed when a post is published; teasers on `/`; Updates log on `/90s` |
+| `/making-an-auto-battler` | `app/(portfolio)/making-an-auto-battler/` | Yes — linked from Writing and listed in the sitemap |
 | `/rss.xml` | `app/rss.xml/route.ts` | Yes — published posts only |
 | `/keystatic` | `app/keystatic/` | Local authoring UI. Production 404. `noindex`. Not in the sitemap |
 | `/90s` | `app/90s/` alone | Soft secret — crawl-allowed, `X-Robots-Tag` `noindex, nofollow`, not in the sitemap |
@@ -45,6 +46,8 @@ Both presentations read the same data and share none of their chrome.
 **A note file no longer publishes a page.** `content/skills/<slug>.md` still parses, and an orphan slug still throws from `getSkillCatalogue()`, but `/90s` does not list notes or route them. The directory is empty.
 
 **A blog entry publishes when it is not a draft.** Keystatic writes `content/blog/<slug>.md` (local save, then git push). `draft: true` keeps the file off listings, sitemap, RSS, and `generateStaticParams`. Canonical URLs live on the modern presentation (`/blog/<slug>`). The experiment lists the same records in the hub Updates log and links *out* to those URLs. The modern presentation still does not link *into* `/90s`.
+
+Published blog entries with `series: making-an-auto-battler` also appear on the series timeline. Each timeline item links to its canonical blog entry.
 
 `slug` is authored, never derived. `category` is a closed union (Frontend · Mobile · Backend · Tooling · Design) in `CATEGORY_ORDER`; `/` ignores it, and `/90s` no longer sections a directory by it. See [Prefactor the shared skills catalogue with authored slugs and categories](https://github.com/afurusawa/andrewfurusawa/issues/52).
 

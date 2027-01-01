@@ -2,6 +2,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { withBlogFixture } from "./blogTestFixture";
 import {
   BLOG_TEASER_LIMIT,
   blogEntryHref,
@@ -90,6 +91,28 @@ describe("blog directory", () => {
 });
 
 describe("published set", () => {
+  it("lists only published auto battler checkpoints in the series, newest first", async () => {
+    await withBlogFixture(async () => {
+      const catalogue = await import("./blogCatalogue");
+      const series = catalogue.getPublishedAutoBattlerEntries();
+
+      expect(series.map((entry) => catalogue.blogEntryHref(entry.slug))).toEqual([
+        "/blog/second-checkpoint",
+        "/blog/first-checkpoint",
+      ]);
+      expect(series[0]).toMatchObject({
+        date: "2026-09-08",
+        summary: "Tracking damage between rounds.",
+      });
+      expect(catalogue.getPublishedBlogSlugs()).toEqual([
+        "other-writing",
+        "second-checkpoint",
+        "first-checkpoint",
+      ]);
+      expect(await catalogue.getRenderedBlogEntry("draft-checkpoint")).toBeUndefined();
+    });
+  });
+
   it("omits drafts, newest first", () => {
     const directory = mkdtempSync(join(tmpdir(), "blog-"));
     writeFileSync(

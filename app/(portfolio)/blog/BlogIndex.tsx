@@ -1,19 +1,31 @@
+import type { ReactNode } from "react";
 import { blogEntryHref, type BlogEntry } from "../../lib/blogCatalogue";
 
-export function BlogIndex({ entries }: { entries: readonly BlogEntry[] }) {
+export function BlogIndex({
+  entries,
+  title,
+  parent,
+  children,
+}: {
+  entries: readonly BlogEntry[];
+  title: string;
+  parent: { href: string; label: string };
+  children?: ReactNode;
+}) {
   return (
     <main id="record" tabIndex={-1} className="px-6 py-12 md:px-12 lg:py-20">
       <p className="font-mono text-xs uppercase tracking-[0.24em] text-metadata">
         <a
-          href="/"
+          href={parent.href}
           className="underline decoration-1 underline-offset-4 hover:text-heading"
         >
-          Home
+          {parent.label}
         </a>
       </p>
       <h1 className="mt-6 font-display text-4xl leading-tight tracking-tight md:text-5xl">
-        Writing
+        {title}
       </h1>
+      {children}
       {entries.length === 0 ? (
         <p className="mt-8 max-w-prose text-[0.9375rem] leading-relaxed text-body">
           Nothing published yet.
