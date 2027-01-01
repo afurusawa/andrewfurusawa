@@ -12,7 +12,7 @@ draft: true
 
 ## The problem I was trying to solve
 
-I had a game idea. Now I needed an engine that I could build with, and that agents could help me test. [The game idea started with a hero and an army battle](2026-12-24-hero-army-idea.md). I asked, "What engine would you recommend for this, especially with large language models, or LLMs, doing most of the coding?" I was comparing a stylized 3D army game with a simpler 2D look. I wanted to keep art costs and animation demands under control.
+I had a game idea. Now I needed an engine that I could build with, and that agents could help me test. [The game idea started with a hero and an army battle](/blog/2026-12-24-hero-army-idea). I asked, "What engine would you recommend for this, especially with large language models, or LLMs, doing most of the coding?" I was comparing a stylized 3D army game with a simpler 2D look. I wanted to keep art costs and animation demands under control.
 
 ## What I asked
 

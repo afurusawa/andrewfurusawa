@@ -24,7 +24,7 @@ The shared battle scenarios pass 108 assertions, including default timing, zero 
 
 A separate Godot input journey typed 0.4 into the actual numeric field, confirmed it with Enter, restarted, changed modes, and activated reset. It reported zero failures and captured the rendered game viewport. Its script, four images, and clean engine log are preserved in `.scratch/windup-ui/` and `.scratch/verify_windup_ui.gd`. These are engine-injected input checks and rendered viewport captures. The native Windows helper could not obtain foreground focus in two attempts and stopped before sending input; both failed runs are preserved under `.scratch/verify-game/20261229T151200436612Z/` and `.scratch/verify-game/20261229T151209389911Z/`. Native desktop interaction remains unverified for this change. Human playtesting and performance measurements have not been performed.
 
-The user can now compare the timings in the playable encounter. The larger unit selection area was subsequently implemented in [the unit picking follow-up](2026-12-29-unit-picking.md).
+The user can now compare the timings in the playable encounter. The larger unit selection area was subsequently implemented in [the unit picking follow-up](/blog/2026-12-29-unit-picking).
 
 ## Notes to fill in
 

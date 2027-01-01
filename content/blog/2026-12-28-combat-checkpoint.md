@@ -10,7 +10,7 @@ draft: true
 
 > Reconstructed from the user's issue request, later control clarifications, and the automated and rendered checks completed on 2026-12-28. No human playtest has been done.
 
-The wind-up was subsequently shortened to 0.15 seconds and made adjustable; see [the December 29 tuning entry](2026-12-29-windup-tuning.md). The timings and evidence below record the earlier checkpoint.
+The wind-up was subsequently shortened to 0.15 seconds and made adjustable; see [the December 29 tuning entry](/blog/2026-12-29-windup-tuning). The timings and evidence below record the earlier checkpoint.
 
 ## The question
 

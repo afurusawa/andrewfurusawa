@@ -6,6 +6,24 @@ import { fileURLToPath } from "node:url";
 import { expect, it, vi } from "vitest";
 import { createReader } from "@keystatic/core/reader";
 import config from "../../keystatic.config";
+import { AUTO_BATTLER_SERIES } from "../config/blogSeries";
+import { importJournal, rewriteSiblingJournalLinks } from "./gameJournalImport.mjs";
+
+it("rewrites sibling link destinations while preserving Markdown and fragments", () => {
+  const source = [
+    '[**Previous**](<./2026-12-29-unit-picking.md#controls> "Controls")',
+    "[Previous][p]",
+    "[p]: 2026-12-29-unit-picking.md#evidence",
+    "[Plan](../../planning/first-playable.md)",
+    "[External](https://example.com/2026-12-29-unit-picking.md)",
+    "`[Example](2026-12-29-unit-picking.md)`",
+  ].join("\n\n");
+  expect(rewriteSiblingJournalLinks(source)).toBe(
+    source
+      .replace("./2026-12-29-unit-picking.md#controls", "/blog/2026-12-29-unit-picking#controls")
+      .replace("2026-12-29-unit-picking.md#evidence", "/blog/2026-12-29-unit-picking#evidence"),
+  );
+});
 
 it("imports a journal checkpoint once and follows the blog publishing boundary", async () => {
   const root = mkdtempSync(join(tmpdir(), "journal-import-"));
@@ -15,7 +33,7 @@ it("imports a journal checkpoint once and follows the blog publishing boundary",
   const entry = join(journal, "entries", slug + ".md");
   const draft = join(portfolio, "content", "blog", slug + ".md");
   const screenshot = join(portfolio, "public", "blog", slug, "burst.png");
-  const source = "# Can the hero aim a burst while moving?\n\nBurst adds area damage.\n\n![Gold impact](../images/burst.png)\n\n## Notes to fill in\n\nHow does aiming feel?\n";
+  const source = "# Can the hero aim a burst while moving?\n\nBurst adds area damage. See [controls](2026-12-29-unit-picking.md#controls).\n\n![Gold impact](../images/burst.png)\n\n## Notes to fill in\n\nHow does aiming feel?\n";
   const script = fileURLToPath(new URL("../../scripts/import-game-journal.mjs", import.meta.url));
 
   function handoff() {
@@ -54,11 +72,12 @@ it("imports a journal checkpoint once and follows the blog publishing boundary",
       title: "Can the hero aim a burst while moving?",
       date: "2027-01-01",
       summary: "Ground targeting and cooldown feedback",
-      series: "making-an-auto-battler",
+      series: AUTO_BATTLER_SERIES.marker,
       draft: true,
     });
     expect(JSON.stringify((await post?.content())?.node)).toContain("/blog/" + slug + "/burst.png");
     expect(readFileSync(draft, "utf8")).toContain("![Gold impact](/blog/" + slug + "/burst.png)");
+    expect(readFileSync(draft, "utf8")).toContain("[controls](/blog/2026-12-29-unit-picking#controls)");
     expect(readFileSync(screenshot, "utf8")).toBe("checkpoint image");
     expect(readFileSync(entry, "utf8")).toBe(source);
 
@@ -69,8 +88,7 @@ it("imports a journal checkpoint once and follows the blog publishing boundary",
       writeFileSync(draft, edited);
       writeFileSync(screenshot, "Andrew edited the screenshot.");
       rmSync(join(journal, "images", "burst.png"));
-      const repeat = handoff();
-      expect(repeat.status, repeat.stderr).toBe(0);
+      expect(importJournal(entry, "A different summary", portfolio)).toBe("Already exists");
       expect(readFileSync(draft, "utf8")).toBe(edited);
       expect(readFileSync(screenshot, "utf8")).toBe("Andrew edited the screenshot.");
 

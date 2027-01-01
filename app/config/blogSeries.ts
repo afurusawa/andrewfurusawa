@@ -1,4 +1,4 @@
-const marker = "making-an-auto-battler";
+import { AUTO_BATTLER_SERIES_MARKER as marker } from "./blogSeriesMarker.mjs";
 
 export const AUTO_BATTLER_SERIES = {
   marker,
